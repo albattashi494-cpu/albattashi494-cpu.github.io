@@ -32,7 +32,8 @@ body.locked #gl{cursor:none}
 #title h1{font:400 calc(var(--u)*5.2)/1.02 "Instrument Serif";max-width:18ch;margin:0 auto calc(var(--u)*1.1);text-shadow:0 2px 30px #0007}
 #title .sub{font:400 calc(var(--u)*1.9)/1.2 "Instrument Serif";max-width:52ch;margin:0 auto calc(var(--u)*1.6);opacity:.95}
 #title .who{font:500 calc(var(--u)*1.3)/1.55 "Instrument Sans";opacity:.95}
-#mask{position:absolute;inset:0;pointer-events:none}#mask svg{width:100%;height:100%;display:block}
+#mask{position:absolute;inset:0;pointer-events:none}
+#tag{position:absolute;left:4%;right:4%;bottom:calc(var(--u)*7.4);text-align:center;font:400 calc(var(--u)*2.5)/1.2 "Instrument Serif";color:#1E2230}#mask svg{width:100%;height:100%;display:block}
 /* hud */
 #hud{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(var(--u)*1.6) calc(var(--u)*2.2);color:#fff;font:600 calc(var(--u)*.95)/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px #0009;pointer-events:none;transition:color .4s}
 #hud b{color:var(--acc);margin-right:.8em}
@@ -6870,9 +6871,9 @@ window.FYP_CONTENT = {
   // ---------- entrance: 403 → title → walk into the doors ----------
   $('#facade').style.backgroundImage = 'url(img/g01_facade.jpg)';
   $('#title').innerHTML = `<img src="${window.SQU_LOGO}" alt="Sultan Qaboos University"><div class="k">${M.course}</div><h1>${M.title}</h1><div class="sub">Using Time Series and Machine Learning Models: Evidence from Bitcoin and Ethereum (2019–2026)</div><div class="who">${M.student} · ${M.id}<br>Supervisor: ${M.supervisor} · ${M.dept}</div>`;
-  $('#mask').innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="m403"><rect width="1600" height="900" fill="#fff"/><g id="g403"><text x="800" y="640" text-anchor="middle" font-family="Instrument Serif" font-size="620" fill="#000" letter-spacing="-10">403</text></g></mask></defs><rect width="1600" height="900" fill="#F3F1EC" mask="url(#m403)"/><g id="mtx"><text x="800" y="132" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="24" letter-spacing="7" fill="#55544F">403 WEEKS · BITCOIN AND ETHEREUM · 2019–2026</text><text x="800" y="782" text-anchor="middle" font-family="Instrument Serif" font-size="42" fill="#1E2230">From the museum of what we know, into the forest of what comes next</text></g></svg>`;
+  $('#mask').innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="m403"><rect width="1600" height="900" fill="#fff"/><g id="g403"><text x="800" y="640" text-anchor="middle" font-family="Instrument Serif" font-size="620" fill="#000" letter-spacing="-10">403</text></g></mask></defs><rect width="1600" height="900" fill="#F3F1EC" mask="url(#m403)"/><g id="mtx"><text x="800" y="132" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="24" letter-spacing="7" fill="#55544F">403 WEEKS · BITCOIN AND ETHEREUM · 2019–2026</text></g></svg><div id="tag">From the museum of what we know, into the forest of what comes next</div>`;
   function goTitle() { if (phase !== 'mask') return; phase = 'busy'; hint('');
-    gsap.to('#mtx', { opacity: 0, duration: .3 }); gsap.to('#g403', { scale: 26, svgOrigin: '800 470', duration: RM ? 0 : 1.6, ease: 'power3.in' });
+    gsap.to(['#mtx', '#tag'], { opacity: 0, duration: .3 }); gsap.to('#g403', { scale: 26, svgOrigin: '800 470', duration: RM ? 0 : 1.6, ease: 'power3.in' });
     gsap.to('#mask', { autoAlpha: 0, duration: .5, delay: RM ? 0 : 1.15, onStart: () => document.body.classList.remove('paper') });
     gsap.fromTo('#facade', { scale: 1.12 }, { scale: 1, duration: RM ? 0 : 2.6, ease: 'power2.out' });
     gsap.to('#title', { opacity: 1, duration: 1, delay: RM ? 0 : 1.4, onComplete: () => { phase = 'title'; hint(TOUCH ? 'Tap to walk in' : 'Click or press W to walk in'); } }); }
