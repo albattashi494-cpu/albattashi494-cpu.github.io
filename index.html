@@ -1,26 +1,55 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Weekly Bitcoin and Ethereum, 2019–2026 · FYP presentation designs</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Weekly Bitcoin and Ethereum Prices, 2019–2026 · Mahmood Said Albattashi</title>
 <style>
-:root{--ink:#F2EDE4;--mute:#9C978E;--bg:#0E0F12;--acc:#E2B25A}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:0 auto;padding:clamp(40px,8vh,96px) clamp(20px,5vw,64px)}
-.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-h1{font:400 clamp(36px,6vw,72px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:18px 0 22px;max-width:16ch}
-.meta{color:var(--mute);max-width:60ch}.meta b{color:var(--ink);font-weight:500}
-ol{list-style:none;padding:0;margin:64px 0 0;border-top:1px solid #ffffff22}
-li a{display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:baseline;padding:28px 0;border-bottom:1px solid #ffffff22;color:inherit;text-decoration:none}
-li .n{font:400 15px/1 ui-monospace,Menlo,monospace;color:var(--mute)}
-li .t{font:400 clamp(26px,3.4vw,40px)/1.1 Georgia,serif}
-li .t small{display:block;font:400 15px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--mute);margin-top:8px}
-li .go{color:var(--acc);font-size:15px;letter-spacing:.08em}
-li a:hover .t{color:var(--acc)}
-footer{margin-top:72px;font-size:13px;color:var(--mute)}
-</style></head><body><main>
-<div class="k">Final Year Project · STAT5599 · Sultan Qaboos University</div>
-<h1>Weekly Bitcoin and Ethereum prices, 2019–2026</h1>
-<p class="meta"><b>Mahmood Said Albattashi</b> · 138324 · Department of Statistics<br>Supervisor: <b>Dr. Amani Al-Rubkhi</b></p>
-<ol>
-<li><a href="403-weeks/"><span class="n">01</span><span class="t">403 Weeks<small>A scroll film: the data as the main character, from the first week to the test year.</small></span><span class="go">Open →</span></a></li>
-</ol>
-<footer>Presentation designs. Every number comes from the final report.</footer>
-</main></body></html>
+:root{--ink:#F2EDE4;--mute:#A39E94;--bg:#0E0F12;--line:#ffffff1f;--acc:#E2B25A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:400 17px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:clamp(36px,7vh,88px) clamp(20px,5vw,64px) 48px}
+header{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,36px);align-items:center}
+header img{width:clamp(84px,9vw,118px);height:auto;background:#F4F0E8;border-radius:16px;padding:12px 10px;box-shadow:0 8px 30px -10px #000a}
+@media (max-width:640px){header{grid-template-columns:1fr}header img{width:96px}}
+.k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+h1{font:400 clamp(32px,5vw,62px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:14px 0 10px}
+.sub{font:italic 400 clamp(17px,1.8vw,22px)/1.35 Georgia,serif;color:#D9D3C8;max-width:58ch}
+.meta{margin-top:26px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 36px}
+.meta b{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(18px,3vw,32px);margin-top:clamp(40px,7vh,72px)}
+a.card{display:block;color:inherit;text-decoration:none;border:1px solid var(--line);background:#15161b;transition:transform .35s ease,border-color .35s ease}
+a.card:hover{transform:translateY(-4px);border-color:#ffffff40}
+.ph{aspect-ratio:1200/562;overflow:hidden;background:#222}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+a.card:hover .ph img{transform:scale(1.04)}
+.tx{padding:22px 24px 26px}
+.tx .n{font:500 13px/1 ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.1em}
+.tx h2{font:400 clamp(26px,2.8vw,34px)/1.1 Georgia,serif;margin:10px 0 8px}
+.tx p{color:var(--mute);max-width:48ch}
+.tx .go{display:inline-block;margin-top:16px;color:var(--acc);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img id="logo" alt="Sultan Qaboos University">
+<div>
+<div class="k">STAT5599 · Final Year Project · Fall 2026</div>
+<h1>Statistical Analysis and Forecasting of Weekly Cryptocurrency Prices</h1>
+<p class="sub">Using Time Series and Machine Learning Models: Evidence from Bitcoin and Ethereum (2019–2026)</p>
+</div>
+</header>
+<div class="meta"><span><b>Mahmood Said Albattashi</b> · 138324</span><span>Supervisor: <b>Dr. Amani Al-Rubkhi</b></span><span>Department of Statistics, Sultan Qaboos University</span></div>
+<div class="grid">
+<a class="card" href="403-weeks/"><div class="ph"><img src="thumbs/m1.jpg" alt="Model 1, 403 Weeks"></div><div class="tx"><div class="n">MODEL 01</div><h2>403 Weeks</h2><p>A scroll film: the weekly data as the main character, from the first week of 2019 to the test year.</p><span class="go">Open →</span></div></a>
+<a class="card" href="museum/"><div class="ph"><img src="thumbs/m2.jpg" alt="Model 2, the museum"></div><div class="tx"><div class="n">MODEL 02</div><h2>From the Museum to the Forest</h2><p>Walk through a museum whose paintings are the slides, room by room, then out into the forest for the central finding.</p><span class="go">Enter →</span></div></a>
+</div>
+<footer><span>© 2026 Mahmood Said Albattashi</span><span>Every number comes from the final report.</span></footer>
+</main>
+<script src="logo.js"></script>
+<script>document.getElementById('logo').src = window.SQU_LOGO;</script>
+</body>
+</html>
