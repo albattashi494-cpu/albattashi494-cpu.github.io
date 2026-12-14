@@ -389,10 +389,30 @@ body.presenting.idle, body.presenting.idle * { cursor: none !important; }
   .flowx { flex-wrap: wrap; max-width: none !important; } #walk .coin-lab { position: static; text-align: left; margin-top: 4vh; }
   #station .st-acf { height: 60vh; } #assume .as-t { font-size: 3.4vw; }
 }
+
+/* ---- v2 motion layer (14 Dec evening) ---- */
+.aura { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aura i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(40px); opacity: .55; will-change: transform; }
+.aura i:first-child { right: -28vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(168,118,26,.16), rgba(168,118,26,0)); animation: drift1 26s ease-in-out infinite alternate; }
+.aura i:last-child { left: -30vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(84,98,120,.12), rgba(84,98,120,0)); animation: drift2 32s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(-14vw, 12vh) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(16vw, -10vh) scale(1.08); } }
+html.capture .aura i { animation: none; }
+.shine { --sx: 0%; background-image: linear-gradient(100deg, var(--c) 0%, var(--c) 42%, var(--glint) 50%, var(--c) 58%, var(--c) 100%); background-size: 260% 100%; background-position: var(--sx) 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.mark { --hm: 100%; background-image: linear-gradient(transparent 60%, rgba(168,118,26,.24) 60%, rgba(168,118,26,.24) 94%, transparent 94%); background-repeat: no-repeat; background-size: var(--hm) 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.drun { fill: none; stroke: #E0B04A; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(224,176,74,.9)); }
+.node::before { transition: transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .35s ease; }
+.node.hot::before { transform: scale(1.35); box-shadow: 0 0 0 12px rgba(168,118,26,.26), 0 0 22px rgba(224,176,74,.8); }
+.node b { transition: color .35s ease; } .node.hot b { color: var(--gold); }
+html:not(.capture) .arrows li::before { animation: nudge 2.6s ease-in-out infinite; }
+html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } html:not(.capture) .arrows li:nth-child(3)::before { animation-delay: .5s; }
+@keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .aura i, .arrows li::before { animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="bg-paper"></div>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
 <canvas id="px" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog"></div>
@@ -529,7 +549,7 @@ body.presenting.idle, body.presenting.idle * { cursor: none !important; }
 <section id="prices" data-nav="results" class="full" data-ch="04 · Results" data-px="lines" data-stop>
   <div class="kick" data-n="3.2">Weekly closing prices · log scale</div>
   <p class="d2 kl" style="max-width:48vw;margin-top:2.5vh">About 22 times as high by the end, but not every year.</p>
-  <div class="stats-r"><div class="stat"><b class="red">−65.3%</b><span>2022, the worst year · Bitcoin<br>(Ethereum −68.2%)</span></div><div class="stat"><b>+336.7%</b><span>2020, the best year · Bitcoin<br>(Ethereum +477.3%)</span></div></div>
+  <div class="stats-r"><div class="stat"><b class="red kn" data-count="-65.3" data-dec="1" data-suf="%">−65.3%</b><span>2022, the worst year · Bitcoin<br>(Ethereum −68.2%)</span></div><div class="stat"><b class="kn" data-count="336.7" data-dec="1" data-suf="%" data-pre="+">+336.7%</b><span>2020, the best year · Bitcoin<br>(Ethereum +477.3%)</span></div></div>
   <div class="mchart" data-m="prices"></div>
 </section>
 
@@ -546,7 +566,7 @@ body.presenting.idle, body.presenting.idle * { cursor: none !important; }
 <section id="dist" data-nav="results" class="full" data-ch="04 · Results" data-px="hist" data-stop>
   <div class="kick" data-n="3.3">Distribution · Shapiro–Wilk test</div>
   <p class="d2 kl" style="max-width:44vw;margin-top:2.5vh">Not normal: a high peak and heavy tails.</p>
-  <div class="ds"><div><b class="gold">W = 0.932</b><span class="cap">Bitcoin, p &lt; 0.001</span></div><div><b class="silver">W = 0.948</b><span class="cap">Ethereum, p &lt; 0.001</span></div><p class="verdict">Normality rejected<br>for both coins.</p></div>
+  <div class="ds"><div><b class="gold kn" data-count="0.932" data-dec="3" data-pre="W = ">W = 0.932</b><span class="cap">Bitcoin, p &lt; 0.001</span></div><div><b class="silver kn" data-count="0.948" data-dec="3" data-pre="W = ">W = 0.948</b><span class="cap">Ethereum, p &lt; 0.001</span></div><p class="verdict">Normality rejected<br>for both coins.</p></div>
   <div class="mchart" data-m="hist"></div>
 </section>
 
@@ -1224,7 +1244,7 @@ window.FYP_CONTENT = {
 (function () {
   const D = window.FYP_DATA, C = window.FYP_CHARTS, K = window.FYP_CONTENT, N = D.btc.length;
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  const capture = /capture/.test(location.hash);
+  const capture = /capture/.test(location.hash); if (capture) document.documentElement.classList.add("capture");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1335,7 +1355,7 @@ window.FYP_CONTENT = {
     o.over = function (w, time) {
       overLines.call(this);
       const x0 = xT(a), x1 = xT(b), top = H * 0.47, bot = H * 0.905;
-      cx.fillStyle = "rgba(179,38,30,.07)"; cx.fillRect(x0 - 4 * U, top, x1 - x0 + 8 * U, bot - top);
+      cx.fillStyle = `rgba(179,38,30,${(0.055 + 0.035 * (0.5 + 0.5 * Math.sin(time * 2.2))).toFixed(3)})`; cx.fillRect(x0 - 4 * U, top, x1 - x0 + 8 * U, bot - top);
       const k = weekOf(2022, 5, 15), px = this.B.x[k], py = this.B.y[k] - 18 * U, lx = (x0 + x1) / 2, ly = H * 0.36;
       const bob = 5 * U * Math.sin(time * 3);
       cx.strokeStyle = PAL.r[0]; cx.fillStyle = PAL.r[0]; cx.lineWidth = 3 * U; cx.lineCap = "round";
@@ -1579,7 +1599,7 @@ window.FYP_CONTENT = {
 
   gsap.timeline({ scrollTrigger: { trigger: "#lit", start: "top 85%", end: "top 10%", scrub: SCRUB } })
     .from(".lit-head", { autoAlpha: 0, x: -30, duration: 0.3 }, 0)
-    .from(".panel", { autoAlpha: 0, y: 60, duration: 0.4, stagger: 0.12 }, 0.1);
+    .from(".panel", { autoAlpha: 0, y: 60, rotationY: -38, transformPerspective: 1300, transformOrigin: "0% 50%", duration: 0.4, stagger: 0.12 }, 0.1);
 
   /* research design: a path drawn by scroll */
   const dp = $("#dpath"); dp.setAttribute("pathLength", "1"); gsap.set(dp, { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -1615,6 +1635,12 @@ window.FYP_CONTENT = {
     const s = new SplitText(el, { type: "words" });
     gsap.fromTo(s.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el.closest("section"), start: "top 88%", end: "top 8%", scrub: capture ? true : 0.15 } });
   });
+  // v2 motion layer: a light sheen on key numbers, a highlighter on the answers (14 Dec evening)
+  $$("#why .big3, #walk .coin-lab b, #prices .stat b, #dist .ds b, #sig .covbox b, #svr .gain b, #data .d-stats b").forEach(el => {
+    el.classList.add("shine"); const c = getComputedStyle(el).color, v = c.match(/\d+/g).slice(0, 3).map(Number), lum = (v[0] * 299 + v[1] * 587 + v[2] * 114) / 1000;
+    el.style.setProperty("--c", c); el.style.setProperty("--glint", lum < 90 ? "#C9952E" : "#FFF1CF");
+  });
+  $$("#concl .ans b, #why .key .nw").forEach(el => el.classList.add("mark"));
   $$(mobile ? "section.full, section.pin:not(#hero), #lit" : "section.full").forEach(sec => {
     const tl = gsap.timeline({ paused: true }); if (!capture) tl.timeScale(2);
     const kick = $(".kick", sec); if (kick) tl.from(kick, { autoAlpha: 0, x: -30, duration: 0.6, ease: "power3.out" }, 0);
@@ -1629,10 +1655,40 @@ window.FYP_CONTENT = {
       $$(".dmdot", svg).forEach((d, i) => tl.fromTo(d, { attr: { cx: ax } }, { attr: { cx: +d.getAttribute("cx") }, duration: 1.2, ease: "power3.inOut" }, 0.8 + i * 0.08)); });
     $$("rect.grow", sec).forEach(r => tl.fromTo(r, { attr: { width: 0 } }, { attr: { width: +r.dataset.w }, duration: 0.9, ease: "power3.out" }, 0.6));
     $$(".sweep", sec).forEach(r => tl.fromTo(r, { attr: { width: 0 } }, { attr: { width: +r.dataset.w }, duration: 1.1, ease: "power2.inOut" }, 0.5));
-    $$(".kn", sec).forEach(el => { const o = { v: 0 }, end = +el.dataset.count, dec = +el.dataset.dec || 0, suf = el.dataset.suf || ""; tl.fromTo(o, { v: 0 }, { v: end, duration: 1.4, ease: "power3.out", onUpdate: () => el.textContent = o.v.toFixed(dec) + suf }, 0.4); });
+    $$(".kn", sec).forEach(el => { const o = { v: 0 }, end = +el.dataset.count, dec = +el.dataset.dec || 0, suf = el.dataset.suf || "", pre = el.dataset.pre || ""; tl.fromTo(o, { v: 0 }, { v: end, duration: 1.4, ease: "power3.out", onUpdate: () => el.textContent = pre + o.v.toFixed(dec).replace("-", "−") + suf }, 0.4); });
+    $$(".shine", sec).forEach((el, i) => tl.fromTo(el, { "--sx": "100%" }, { "--sx": "0%", duration: 1.1, ease: "power2.inOut" }, 0.9 + i * 0.12));
+    $$(".mark", sec).forEach((el, i) => tl.fromTo(el, { "--hm": "0%" }, { "--hm": "100%", duration: 0.6, ease: "power2.out" }, 1 + i * 0.12));
+    $$("td.yes, td.no", sec).forEach((td, i) => tl.fromTo(td, { backgroundColor: td.classList.contains("yes") ? "rgba(46,125,50,.2)" : "rgba(179,38,30,.2)" }, { backgroundColor: "rgba(0,0,0,0)", duration: 1.3, ease: "power2.out", clearProps: "backgroundColor" }, 0.7 + i * 0.07));
     if (capture) ScrollTrigger.create({ trigger: sec, start: "top 95%", end: "top 12%", scrub: true, animation: tl });
     else ScrollTrigger.create({ trigger: sec, start: "top 72%", animation: tl, toggleActions: "play none none reverse" });
   });
+
+  if (!mobile && !capture && !reduce) {
+    const live = (sel, loop) => ScrollTrigger.create({ trigger: sel, start: "top 75%", end: "bottom 25%", onToggle: st => st.isActive ? loop.play() : loop.pause() });
+    // (a) a payment travels Sender → Network → Receiver
+    const fl = $("#walk .flowx");
+    if (fl) {
+      const [s1, a1, s2, a2, s3] = fl.children, G = "rgba(168,118,26,", glow = el => [{ boxShadow: "0 0 0 0px " + G + "0)" }, { boxShadow: "0 0 0 9px " + G + ".2)", borderColor: "#A8761A", duration: 0.3, ease: "power2.out" }];
+      const back = { boxShadow: "0 0 0 0px " + G + "0)", duration: 0.6, ease: "power2.inOut" };
+      const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.1, paused: true })
+        .fromTo(s1, ...glow(s1), 0).to(s1, { ...back, clearProps: "borderColor" }, 0.45)
+        .fromTo(a1, { x: -8, scale: 1 }, { x: 8, scale: 1.25, duration: 0.35, ease: "power2.in" }, 0.3).to(a1, { x: 0, scale: 1, duration: 0.35 }, 0.65)
+        .fromTo(s2, ...glow(s2), 0.6).to(s2, back, 1.2)
+        .fromTo(a2, { x: -8, scale: 1 }, { x: 8, scale: 1.25, duration: 0.35, ease: "power2.in" }, 1.1).to(a2, { x: 0, scale: 1, duration: 0.35 }, 1.45)
+        .fromTo(s3, ...glow(s3), 1.4).to(s3, { ...back, clearProps: "borderColor" }, 1.9);
+      live("#walk", loop);
+    }
+    // (b) a light runs along the five-step path and wakes each step as it passes
+    const dp0 = $("#dpath");
+    if (dp0) {
+      const run = dp0.cloneNode(); run.removeAttribute("id"); run.setAttribute("class", "drun"); run.setAttribute("pathLength", "1"); dp0.after(run);
+      gsap.set(run, { strokeDasharray: "0.07 1", strokeDashoffset: 0.07, autoAlpha: 0 });
+      const L = dp0.getTotalLength(), nodes = $$("#design .node"), xs = [100, 290, 500, 710, 900], fr = xs.map(x => { let best = 0, bd = 1e9; for (let i = 0; i <= 400; i++) { const p = dp0.getPointAtLength(L * i / 400), dd = Math.abs(p.x - x); if (dd < bd) { bd = dd; best = i / 400; } } return best; });
+      const T = 4.2, loop = gsap.timeline({ repeat: -1, repeatDelay: 0.8, paused: true }).set(run, { autoAlpha: 1 }, 0).fromTo(run, { strokeDashoffset: 0.07 }, { strokeDashoffset: -1, duration: T, ease: "none" }, 0).set(run, { autoAlpha: 0 }, T);
+      nodes.forEach((nd, i) => loop.call(() => { nd.classList.add("hot"); setTimeout(() => nd.classList.remove("hot"), 650); }, null, fr[i] * T));
+      live("#design", loop);
+    }
+  }
 
   /* ---------- section tops, particle keyframes, presenter stops ---------- */
   const TOP = {};
@@ -1676,15 +1732,18 @@ window.FYP_CONTENT = {
   addEventListener("resize", () => { size(); });
 
   const QUICK = t => 1 - Math.pow(1 - t, 3); window.__lenis = lenis;
-  let goT = null, goAt = 0; // our own target, so quick presses chain (Lenis moves targetScroll with the animation)
+  let goT = null, goUntil = 0; // our own target, so quick presses chain (Lenis moves targetScroll with the animation)
   const go = dir => {
-    const s = stops(), y = goT != null && performance.now() - goAt < 1000 ? goT : lenis.scroll;
+    const s = stops(), y = goT != null && performance.now() < goUntil ? goT : lenis.scroll;
     const n = dir > 0 ? s.find(v => v > y + 5) : s.filter(v => v < y - 5).pop();
-    if (n == null && dir < 0) { goT = 0; goAt = performance.now(); return lenis.scrollTo(0, { duration: 0.8, easing: QUICK, onComplete: () => { goT = null; } }); }
+    if (n == null && dir < 0) { goT = 0; goUntil = performance.now() + 950; return lenis.scrollTo(0, { duration: 0.8, easing: QUICK, onComplete: () => { goT = null; } }); }
     if (n == null) return;
     // presenter step: always quick (Dr. Amani, 14 Dec: no waiting between slides); presses chain from the target
-    goT = n; goAt = performance.now();
-    lenis.scrollTo(n, { duration: Math.abs(n - lenis.scroll) > innerHeight * 2.2 ? 0.75 : 0.55, easing: QUICK, onComplete: () => { goT = null; } });
+    // forward through footage: a medium, film-like pace (14 Dec evening); every other step stays quick
+    const m = moveDur(lenis.scroll, n), film = dir > 0 && m.clip;
+    const d = film ? clamp(m.d * 1.1 / 2.6, 1.6, 3) : Math.abs(n - lenis.scroll) > innerHeight * 2.2 ? 0.75 : 0.55;
+    goT = n; goUntil = performance.now() + d * 1000 + 150;
+    lenis.scrollTo(n, { duration: d, easing: film ? CLIP_EASE : QUICK, onComplete: () => { goT = null; } });
   };
   addEventListener("keydown", e => {
     if (e.target.closest && e.target.closest("input,textarea")) return;
