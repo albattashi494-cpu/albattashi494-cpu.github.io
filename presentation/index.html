@@ -1943,13 +1943,15 @@ window.FYP_CONTENT = {
   ScrollTrigger.addEventListener("refresh", () => { cache = {}; if (!mobile) buildKF(); });
   addEventListener("resize", () => { size(); });
   if (!mobile && !capture) {
-    const W0 = innerWidth, H0 = innerHeight; let rT = 0;
-    addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => {
-      if (Math.abs(innerWidth - W0) < 40 && Math.abs(innerHeight - H0) < 40) return;
-      try { const st = stops(), y = lenis.scroll; let k = 0; st.forEach((v, i) => { if (Math.abs(v - y) < Math.abs(st[k] - y)) k = i; });
-        sessionStorage.setItem("v2restore", JSON.stringify({ k, p: document.body.classList.contains("presenting"), t: Date.now() })); } catch (e) {}
-      location.reload();
-    }, 450); });
+    const W0 = innerWidth, H0 = innerHeight; let rT = 0, capK = null;
+    addEventListener("resize", () => {
+      // note the screen we are on now, before ScrollTrigger re-measures the page for the new size
+      if (capK == null) { try { const st = stops(), y = lenis.scroll; let k = 0; st.forEach((v, i) => { if (Math.abs(v - y) < Math.abs(st[k] - y)) k = i; }); capK = k; } catch (e) { capK = 0; } }
+      clearTimeout(rT); rT = setTimeout(() => {
+        if (Math.abs(innerWidth - W0) < 40 && Math.abs(innerHeight - H0) < 40) { capK = null; return; }
+        try { sessionStorage.setItem("v2restore", JSON.stringify({ k: capK, p: document.body.classList.contains("presenting"), t: Date.now() })); } catch (e) {}
+        location.reload();
+      }, 450); });
   }
 
   const QUICK = t => 1 - Math.pow(1 - t, 3); window.__lenis = lenis;
@@ -2018,7 +2020,7 @@ window.FYP_CONTENT = {
   });
   function setPresent(on) {
     document.body.classList.toggle("presenting", on); $("#present span").textContent = on ? "Exit" : "Present";
-    try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (err) {}
+    // full screen is F11 (the page reloads itself once for the new size and comes back to the same screen)
     if (on) gsap.timeline().to("#toast", { autoAlpha: 1, y: -20, duration: 0.5, ease: "power3.out" }).to("#toast", { autoAlpha: 0, y: 0, duration: 0.5 }, 3);
   }
   $("#present").addEventListener("click", () => setPresent(!document.body.classList.contains("presenting")));
@@ -2073,7 +2075,10 @@ window.FYP_CONTENT = {
   let RESTORE = null; try { RESTORE = JSON.parse(sessionStorage.getItem("v2restore") || "null"); sessionStorage.removeItem("v2restore"); if (RESTORE && Date.now() - RESTORE.t > 20000) RESTORE = null; } catch (e) { RESTORE = null; }
   const start = () => { ScrollTrigger.refresh(); if (!mobile) buildKF();
     if (RESTORE && !capture) { const L = $("#loader"); if (L) L.remove(); introDone = true; intro.progress(1); lenis.start();
-      const st = stops(), y = st[Math.min(RESTORE.k, st.length - 1)] || 0; lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update();
+      // land on the same screen; layout can still settle (fonts, video sizes), so re-land after each refresh for a few seconds
+      const k = RESTORE.k, land = () => { const st = stops(), y = st[Math.min(k, st.length - 1)] || 0; lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update(); };
+      land(); const t0 = performance.now(), onR = () => { if (performance.now() - t0 < 5000) requestAnimationFrame(land); else ScrollTrigger.removeEventListener("refresh", onR); };
+      ScrollTrigger.addEventListener("refresh", onR); setTimeout(() => { ScrollTrigger.refresh(); }, 700);
       if (RESTORE.p) document.body.classList.add("presenting"), $("#present span").textContent = "Exit"; return; }
     runLoader(() => { introDone = true; if (!capture && !reduce) intro.play(); else intro.progress(1); }); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
