@@ -408,6 +408,22 @@ html:not(.capture) .arrows li::before { animation: nudge 2.6s ease-in-out infini
 html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } html:not(.capture) .arrows li:nth-child(3)::before { animation-delay: .5s; }
 @keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .aura i, .arrows li::before { animation: none !important; } }
+
+/* ---- 15 Dec: Dr. Amani's notes ---- */
+#eth .eth-bl { margin-top: 4vh; }
+#eth .eth-bl li { font-size: calc(1.75 * var(--u)); color: var(--ink); white-space: nowrap; }
+#eth .eth-bl b { color: var(--silver); font-weight: 700; }
+.lit-t { margin-top: 2.2vh; }
+.panel p.star { color: var(--ink); font: 600 calc(1.32 * var(--u))/1.45 var(--f-text); margin-top: 2.2vh; }
+.panel .st { display: inline-block; color: var(--gold); margin-right: .45em; }
+.panel .st i { display: inline-block; font-style: normal; }
+html:not(.capture) .panel .st i { animation: twinkle 3.4s ease-in-out infinite; }
+.panel:nth-child(2) .st i { animation-delay: .5s; } .panel:nth-child(3) .st i { animation-delay: 1s; } .panel:nth-child(4) .st i { animation-delay: 1.5s; }
+@keyframes twinkle { 0%, 78%, 100% { transform: scale(1) rotate(0deg); text-shadow: none; } 88% { transform: scale(1.45) rotate(24deg); text-shadow: 0 0 14px rgba(224,176,74,.95); } }
+html:not(.capture) .panel.gap2 .g2 b { animation: ring 2.6s ease-out infinite; }
+.panel.gap2 .g2 div:nth-child(2) b { animation-delay: 1.3s; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(168,118,26,.45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(168,118,26,0); } }
+@media (prefers-reduced-motion: reduce) { .panel .st i, .panel.gap2 .g2 b { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -461,8 +477,7 @@ html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } ht
   <div class="veil-l"></div>
   <div class="clip-copy">
     <div class="kick" data-n="1.3">The second coin</div>
-    <h2 class="d1 kt" style="margin-top:3vh"><em>Ethereum:</em><br>a platform for programs.</h2>
-    <ul class="blist kt"><li>Second largest coin · Buterin, 2014</li><li>Runs smart contracts on its blockchain</li></ul>
+    <ul class="blist eth-bl"><li class="kt"><b>Ethereum</b>: the second largest coin</li><li class="kt">Vitalik Buterin, 2014</li><li class="kt">Runs smart contracts on its blockchain</li></ul>
   </div>
   <div class="stats-r eth-stats" style="opacity:0"><div class="stat"><b class="silver">≈ 70%</b><span>of the whole market:<br>Bitcoin + Ethereum</span></div></div>
 </section>
@@ -489,12 +504,12 @@ html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } ht
 <section class="band" data-ch="02 · Literature" data-nav="literature" aria-hidden="true"><div class="row" data-dir="1"><span>Literature</span><em>02</em><span>Literature</span><em>02</em><span>Literature</span><em>02</em><span>Literature</span><em>02</em><span>Literature</span><em>02</em></div></section>
 
 <section id="lit" data-nav="literature" data-ch="02 · Literature">
-  <div class="lit-head"><div class="kick" data-n="1.6">Related studies · four themes, two gaps</div></div>
+  <div class="lit-head"><div class="kick" data-n="1.6">Related studies · four themes, two gaps</div><h2 class="d2 lit-t">The main findings from previous studies</h2></div>
   <div class="track">
-    <div class="panel"><div class="n">01</div><h3>Return behavior</h3><p>Non-normal, heavy tails; volatility changes.</p><div class="src">Chan et al. (2017); Phillip et al. (2018); Katsiampa (2017)</div></div>
-    <div class="panel"><div class="n">02</div><h3>Market efficiency</h3><p>More efficient over time: past prices say little.</p><div class="src">Fama (1970); Urquhart (2016); Tran &amp; Leirvik (2020)</div></div>
-    <div class="panel"><div class="n e">03</div><h3>ARIMA vs machine learning</h3><p>No agreement on the best method.</p><div class="src">Munim et al. (2019); Akyildirim et al. (2021); Sebastião &amp; Godinho (2021); Murray et al. (2023)</div></div>
-    <div class="panel"><div class="n e">04</div><h3>The naive benchmark</h3><p>A simple forecast is often as accurate as a complex model.</p><div class="src">Maciel et al. (2022); Gradojevic et al. (2023); Bouteska et al. (2024); Tatarczak &amp; Humeniuk (2026)</div></div>
+    <div class="panel"><div class="n">01</div><h3>Return behavior</h3><p class="star"><span class="st"><i>★</i></span>Non-normal, heavy tails; volatility changes.</p><div class="src">Chan et al. (2017); Phillip et al. (2018); Katsiampa (2017)</div></div>
+    <div class="panel"><div class="n">02</div><h3>Market efficiency</h3><p class="star"><span class="st"><i>★</i></span>More efficient over time: past prices say little.</p><div class="src">Fama (1970); Urquhart (2016); Tran &amp; Leirvik (2020)</div></div>
+    <div class="panel"><div class="n e">03</div><h3>ARIMA vs machine learning</h3><p class="star"><span class="st"><i>★</i></span>No agreement on the best method.</p><div class="src">Munim et al. (2019); Akyildirim et al. (2021); Sebastião &amp; Godinho (2021); Murray et al. (2023)</div></div>
+    <div class="panel"><div class="n e">04</div><h3>The naive benchmark</h3><p class="star"><span class="st"><i>★</i></span>A simple forecast is often as accurate as a complex model.</p><div class="src">Maciel et al. (2022); Gradojevic et al. (2023); Bouteska et al. (2024); Tatarczak &amp; Humeniuk (2026)</div></div>
     <div class="panel gap gap2"><div class="n">The gap</div><div class="g2"><div><b>1</b><h3>Old data: most studies end in August 2023, all in 2024 or earlier.</h3></div><div><b>2</b><h3>No study compares ARIMA, SVR and a naive forecast for both coins on the same test period.</h3></div></div></div>
   </div>
 </section>
@@ -533,16 +548,7 @@ html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } ht
   <p class="cap mcap">299 weeks to fit · 52 validation weeks · 52 test weeks</p>
 </section>
 
-<section id="assume" data-nav="methodology" class="full" data-ch="03 · Methodology" data-stop>
-  <div class="kick" data-n="2.8 · 3.5">Assumptions · checked, not assumed</div>
-  <table class="t kr as-t"><thead><tr><th>Assumption</th><th>How checked</th><th>Bitcoin · Ethereum</th></tr></thead><tbody>
-    <tr><td>Stationary series</td><td>ADF and KPSS</td><td class="yes">✓ after one difference (d = 1)</td></tr>
-    <tr><td>No autocorrelation in the residuals</td><td>Ljung–Box, 10 lags</td><td class="yes">✓ p = 0.801 · 0.194</td></tr>
-    <tr><td>No ARCH effect in the residuals</td><td>ARCH-LM</td><td class="yes">✓ p = 0.819 · 0.931</td></tr>
-    <tr><td>Normal errors (for the intervals)</td><td>Shapiro–Wilk</td><td class="no">✗ not normal → intervals checked on the test year</td></tr>
-    <tr><td>Fair test of the forecasts</td><td>Test year never used for any choice</td><td class="yes">✓ 52 unseen weeks</td></tr>
-  </tbody></table>
-</section>
+
 
 <section class="band" data-ch="04 · Results" data-nav="results" aria-hidden="true"><div class="row" data-dir="1"><span>Results</span><em>04</em><span>Results</span><em>04</em><span>Results</span><em>04</em><span>Results</span><em>04</em><span>Results</span><em>04</em></div></section>
 
@@ -551,6 +557,17 @@ html:not(.capture) .arrows li:nth-child(2)::before { animation-delay: .25s; } ht
   <p class="d2 kl" style="max-width:48vw;margin-top:2.5vh">About 22 times as high by the end, but not every year.</p>
   <div class="stats-r"><div class="stat"><b class="red kn" data-count="-65.3" data-dec="1" data-suf="%">−65.3%</b><span>2022, the worst year · Bitcoin<br>(Ethereum −68.2%)</span></div><div class="stat"><b class="kn" data-count="336.7" data-dec="1" data-suf="%" data-pre="+">+336.7%</b><span>2020, the best year · Bitcoin<br>(Ethereum +477.3%)</span></div></div>
   <div class="mchart" data-m="prices"></div>
+</section>
+
+<section id="assume" data-nav="results" class="full" data-ch="04 · Results" data-stop>
+  <div class="kick" data-n="2.8 · 3.5">Assumptions · checked, not assumed</div>
+  <table class="t kr as-t"><thead><tr><th>Assumption</th><th>How checked</th><th>Bitcoin · Ethereum</th></tr></thead><tbody>
+    <tr><td>Stationary series</td><td>ADF and KPSS</td><td class="yes">✓ after one difference (d = 1)</td></tr>
+    <tr><td>No autocorrelation in the residuals</td><td>Ljung–Box, 10 lags</td><td class="yes">✓ p = 0.801 · 0.194</td></tr>
+    <tr><td>No ARCH effect in the residuals</td><td>ARCH-LM</td><td class="yes">✓ p = 0.819 · 0.931</td></tr>
+    <tr><td>Normal errors (for the intervals)</td><td>Shapiro–Wilk</td><td class="no">✗ not normal → intervals checked on the test year</td></tr>
+    <tr><td>Fair test of the forecasts</td><td>Test year never used for any choice</td><td class="yes">✓ 52 unseen weeks</td></tr>
+  </tbody></table>
 </section>
 
 <section id="crash" data-nav="results" class="pin" data-ch="04 · Results">
@@ -1349,12 +1366,18 @@ window.FYP_CONTENT = {
   function overLines() { years(H * 0.93); tag(this, "B", "Bitcoin", "US dollars"); tag(this, "E", "Ethereum", "USDT"); }
 
   // 2022, the worst year: red points, a soft band and an arrow (Dr. Amani, 14 Dec)
+  let REV0 = -1; // ticker time when the price screen arrives (15 Dec)
   function build22() {
     const a = weekOf(2022, 0, 1), b = weekOf(2023, 0, 1) - 1, red = c => k => { const p = linesP(c)(k); if (k >= a && k <= b) p[4] = "r"; return p; };
     const o = make(red("btc"), red("eth"), { pB: 1, pE: 1 });
     o.over = function (w, time) {
+      const now = gsap.ticker.time, p = capture || REV0 < 0 ? 1 : clamp((now - REV0) / 1.6, 0, 1), ep = 1 - Math.pow(1 - p, 2);
+      const xa = xT(0) - 6 * U, xz = xT(402) + 14 * U, xr = xa + (xz - xa) * ep;
+      if (ep < 1) { cx.save(); cx.globalCompositeOperation = "destination-out"; cx.globalAlpha = 1; cx.fillRect(xr, H * 0.42, W - xr + 10, H * 0.5); cx.restore(); }
       overLines.call(this);
-      const x0 = xT(a), x1 = xT(b), top = H * 0.47, bot = H * 0.905;
+      const x0 = xT(a), x1 = xT(b), top = H * 0.47, bot = H * 0.905, show = clamp((xr - x1) / (60 * U), 0, 1);
+      if (show <= 0) { if (xr > x0) { cx.fillStyle = "rgba(179,38,30,.07)"; cx.fillRect(x0 - 4 * U, top, Math.min(xr, x1 + 4 * U) - x0 + 4 * U, bot - top); } return; }
+      cx.globalAlpha *= show;
       cx.fillStyle = `rgba(179,38,30,${(0.055 + 0.035 * (0.5 + 0.5 * Math.sin(time * 2.2))).toFixed(3)})`; cx.fillRect(x0 - 4 * U, top, x1 - x0 + 8 * U, bot - top);
       const k = weekOf(2022, 5, 15), px = this.B.x[k], py = this.B.y[k] - 18 * U, lx = (x0 + x1) / 2, ly = H * 0.36;
       const bob = 5 * U * Math.sin(time * 3);
@@ -1595,11 +1618,14 @@ window.FYP_CONTENT = {
   const track = $("#lit .track"), shift = () => Math.max(0, track.scrollWidth - innerWidth + innerWidth * 0.062);
   PINS.lit = gsap.timeline({ scrollTrigger: { trigger: "#lit", start: "top top", end: () => "+=" + shift() * 1.15, pin: true, scrub: SCRUB, invalidateOnRefresh: true, refreshPriority: PRI.lit } })
     .to(track, { x: () => -shift(), ease: "none", duration: 1 }, 0)
-    .to(".panel .n", { x: () => -innerWidth * 0.06, ease: "none", duration: 1 }, 0);
+    .to(".panel .n", { x: () => -innerWidth * 0.06, ease: "none", duration: 1 }, 0)
+    .from(".g2 b", { scale: 0, duration: 0.1, stagger: 0.06, ease: "back.out(3)" }, 0.72);
 
   gsap.timeline({ scrollTrigger: { trigger: "#lit", start: "top 85%", end: "top 10%", scrub: SCRUB } })
     .from(".lit-head", { autoAlpha: 0, x: -30, duration: 0.3 }, 0)
-    .from(".panel", { autoAlpha: 0, y: 60, rotationY: -38, transformPerspective: 1300, transformOrigin: "0% 50%", duration: 0.4, stagger: 0.12 }, 0.1);
+    .from(".panel", { autoAlpha: 0, y: 60, rotationY: -38, transformPerspective: 1300, transformOrigin: "0% 50%", duration: 0.4, stagger: 0.12 }, 0.1)
+    .from(".lit-t", { autoAlpha: 0, y: 24, duration: 0.3 }, 0.05)
+    .from("#lit .st", { scale: 0, rotation: -140, duration: 0.25, stagger: 0.12, ease: "back.out(3)" }, 0.4);
 
   /* research design: a path drawn by scroll */
   const dp = $("#dpath"); dp.setAttribute("pathLength", "1"); gsap.set(dp, { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -1663,6 +1689,7 @@ window.FYP_CONTENT = {
     else ScrollTrigger.create({ trigger: sec, start: "top 72%", animation: tl, toggleActions: "play none none reverse" });
   });
 
+  if (!capture) ScrollTrigger.create({ trigger: "#prices", start: "top 70%", end: "bottom 30%", onEnter: () => { REV0 = gsap.ticker.time; }, onEnterBack: () => { REV0 = gsap.ticker.time - 10; } });
   if (!mobile && !capture && !reduce) {
     const live = (sel, loop) => ScrollTrigger.create({ trigger: sel, start: "top 75%", end: "bottom 25%", onToggle: st => st.isActive ? loop.play() : loop.pause() });
     // (a) a payment travels Sender → Network → Receiver
@@ -1703,9 +1730,9 @@ window.FYP_CONTENT = {
     add(top("data") - h, "none", "data"); add(top("data"), "grid", "data");
     add(top("design") - 0.5 * h, "grid", "data"); add(top("design"), "none", "design");
     add(top("split") - h, "none", "split"); add(top("split"), "split", "split");
-    add(top("assume") - 0.5 * h, "split", "split"); add(top("assume"), "none", "assume");
-    add(top("prices") - h, "none", "assume"); add(top("prices"), "lines22", "prices");
-    add(at("crash", 0), "lines22", "prices"); add(at("crash", 0.3), "none", "crash"); add(at("crash", 1), "histTop", "dist"); add(top("dist"), "hist", "dist");
+    add(top("prices") - h, "split", "split"); add(top("prices"), "lines22", "prices");
+    add(top("assume") - 0.5 * h, "lines22", "prices"); add(top("assume"), "none", "assume");
+    add(at("crash", 0.3), "none", "crash"); add(at("crash", 1), "histTop", "dist"); add(top("dist"), "hist", "dist");
     add(top("station") - 0.6 * h, "hist", "dist"); add(top("station"), "none", "station");
     add(top("svr"), "none", "svr"); add(top("test") - 0.6 * h, "lineB", "test"); add(top("test"), "test", "test");
     add(top("sig") - 0.5 * h, "test", "test"); add(top("sig"), "none", "sig");
