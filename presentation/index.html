@@ -1788,7 +1788,7 @@ window.FYP_CONTENT = {
   pad(PINS.end);
 
   /* literature: a sideways track */
-  const track = $("#lit .track"), shift = () => Math.max(0, track.scrollWidth - innerWidth + innerWidth * 0.062);
+  const track = $("#lit .track"), lastP = track.lastElementChild, shift = () => Math.max(0, lastP.offsetLeft + lastP.offsetWidth - innerWidth + innerWidth * 0.062); // layout width only: scrollWidth also counts the cards while they turn (16 Dec)
   PINS.lit = gsap.timeline({ scrollTrigger: { trigger: "#lit", start: "top top", end: () => "+=" + shift() * 1.15, pin: true, scrub: SCRUB, invalidateOnRefresh: true, refreshPriority: PRI.lit } })
     .to(track, { x: () => -shift(), ease: "none", duration: 1 }, 0)
     .to(".panel .n", { x: () => -innerWidth * 0.06, ease: "none", duration: 1 }, 0)
