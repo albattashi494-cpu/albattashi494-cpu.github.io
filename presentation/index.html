@@ -581,7 +581,7 @@ table.t { font-size: calc(1.22 * var(--u)); }
 <div id="loader"><div class="ld-top"><span>Final Year Project · STAT5599</span><span>Sultan Qaboos University</span></div><div class="ld-num"><b id="ldNum">000</b><span>/ 403 weeks</span></div><div class="ld-bar"><i id="ldBar"></i></div></div>
 <div id="curtain"><div class="ct-n" id="ctN"></div><div class="ct-t" id="ctT"></div></div>
 <div id="cur"><i></i></div>
-<div class="toast" id="toast">Presentation mode · → next · ← back · Esc to exit</div>
+<div class="toast" id="toast">Presentation mode · D next · A back · Esc to exit</div>
 <header class="nav" id="nav">
   <a class="brand" href="#hero" data-go="hero"><img id="navLogo" alt="Sultan Qaboos University"><span class="bt"><b>403 Weeks</b><i>Weekly crypto price forecasting</i></span></a>
   <nav class="links" id="links">
@@ -604,7 +604,7 @@ table.t { font-size: calc(1.22 * var(--u)); }
     <p class="h-sub">Using Time Series and Machine Learning Models: Evidence from Bitcoin and Ethereum (2019–2026)</p>
     <div class="h-people"><div><span>Presented by</span>Mahmood Said Albattashi · 138324</div><div><span>Supervisor</span>Dr. Amani Al-Rubkhi</div></div>
   </div>
-  <div class="hint"><i></i>Scroll or press →</div>
+  <div class="hint"><i></i>Scroll or press D</div>
 </section>
 
 <section class="band" data-ch="01 · Introduction" data-nav="introduction" aria-hidden="true"><div class="row" data-dir="-1"><span>Introduction</span><em>01</em><span>Introduction</span><em>01</em><span>Introduction</span><em>01</em><span>Introduction</span><em>01</em><span>Introduction</span><em>01</em></div></section>
@@ -1970,7 +1970,18 @@ window.FYP_CONTENT = {
   };
   addEventListener("keydown", e => {
     if (e.target.closest && e.target.closest("input,textarea")) return;
-    if (e.key === "p" || e.key === "P") return setPresent(!document.body.classList.contains("presenting"));
+    // letters drive the talk (16 Dec): D next, A back, W up, S down. Read by key position, so an Arabic layout works too.
+    const on = document.body.classList.contains("presenting"), plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    const step = plain ? { KeyD: 1, KeyS: 1, KeyA: -1, KeyW: -1 }[e.code] : 0;
+    if (step) { e.preventDefault(); if (!e.repeat) go(step); return; }
+    if (on && plain && e.key !== "Escape") {
+      // an iPad may rest on the right of the keyboard: only the clicker's page keys work besides the letters
+      if (/^F\d+$/.test(e.key) && e.key !== "F12") return;
+      e.preventDefault();
+      if (!e.repeat && (e.code === "PageDown" || e.code === "PageUp")) go(e.code === "PageDown" ? 1 : -1);
+      return;
+    }
+    if (plain && (e.code === "KeyP" || e.key === "p" || e.key === "P")) return setPresent(true);
     if (e.key === "Escape") { closeMenu(); return setPresent(false); }
     if (["ArrowDown", "ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
     if (["ArrowUp", "ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
